@@ -1,0 +1,546 @@
+/**
+ * Link Page - Core Global Styles
+ * Base styles, layout containers, background gradients, typography rules.
+ */
+
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-bg-gradient);
+  background-attachment: fixed;
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  font-weight: var(--font-weight-normal);
+  transition: background var(--transition-slow), color var(--transition-normal);
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .link-card-arrow {
+  transform: rotate(180deg);
+}
+
+/* Page Layout */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-xl) var(--space-md);
+  position: relative;
+}
+
+.link-page-container {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 10;
+}
+
+/* Glassmorphism Card Wrapper */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: var(--space-xl) var(--space-lg);
+  transition: all var(--transition-normal);
+}
+
+/* Header & Public Action Bar */
+.public-header-bar {
+  position: absolute;
+  top: var(--space-md);
+  left: 0;
+  right: 0;
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--space-md);
+  z-index: 20;
+}
+
+.header-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.header-action-btn:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header-action-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Profile Hero Section */
+.profile-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-md);
+}
+
+.avatar-container {
+  position: relative;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  border-radius: 24px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 12px;
+  border: 2px solid #FFDADA;
+  box-shadow: 0 12px 30px rgba(99, 71, 93, 0.08), 0 0 25px rgba(255, 218, 218, 0.6);
+  animation: avatarAura 5s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.profile-avatar:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 18px 40px rgba(99, 71, 93, 0.12), 0 0 35px rgba(255, 218, 218, 0.9);
+}
+
+.brand-logo-badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 2px solid var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.brand-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.profile-name {
+  font-size: 1.625rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-accent);
+}
+
+.profile-bio {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  max-width: 440px;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.website-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: var(--btn-bg);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.website-pill-btn:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+}
+
+.profile-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #059669;
+  font-size: 0.725rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .profile-status-pill {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+  animation: pulse-dot 2s infinite;
+}
+
+/* Links Container */
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Link Cards Visual Effects - Water Wave Fluid Animation & Soft Pastel Colors (#FFDADA & #FFF2F2) */
+.link-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 16px 20px;
+  border-radius: var(--btn-radius);
+  /* Clear elegant background blending #FFF2F2, #FFDADA, and white */
+  background: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #FFF2F2 20%,
+    #ffebec 40%,
+    #ffe2e5 60%,
+    #FFDADA 80%,
+    #ffffff 100%
+  );
+  background-size: 260% 260%;
+  animation: liquidWaterFlow 8s ease-in-out infinite alternate;
+  border: 1.5px solid #FFDADA;
+  color: #352331;
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.95rem;
+  box-shadow: 0 6px 20px -4px rgba(255, 218, 218, 0.7), 0 2px 8px rgba(99, 71, 93, 0.04);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  overflow: hidden;
+}
+
+/* Continuous liquid surface wave ripple sheen */
+.link-card::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -120%;
+  width: 75%;
+  height: 220%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 242, 242, 0.45) 45%,
+    transparent 70%
+  );
+  transform: rotate(20deg);
+  animation: fluidWaveMotion 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.link-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 218, 218, 0.25) 100%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.link-card:hover {
+  border-color: #f7b5cc;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 16px 32px -6px rgba(229, 153, 181, 0.35), 0 0 24px rgba(255, 218, 218, 0.8);
+  animation-duration: 4s; /* Speed up water flow animation on hover */
+}
+
+.link-card:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Featured Links - Deep Liquid Water Wave Gradient with Rose & Blush Glow */
+.link-card-featured {
+  background: linear-gradient(
+    125deg,
+    #4a293f 0%,
+    #693453 25%,
+    #d47c9e 50%,
+    #FFDADA 75%,
+    #3d2336 100%
+  );
+  background-size: 300% 300%;
+  animation: liquidWaterFlow 6s ease-in-out infinite alternate;
+  border-color: rgba(255, 218, 218, 0.85);
+  color: #ffffff;
+  box-shadow: 0 10px 28px -4px rgba(74, 41, 63, 0.35), 0 0 20px rgba(255, 218, 218, 0.45);
+}
+
+.link-card-featured:hover {
+  border-color: #ffffff;
+  box-shadow: 0 18px 38px -5px rgba(74, 41, 63, 0.45), 0 0 30px rgba(255, 218, 218, 0.65);
+  animation-duration: 3s;
+}
+
+.link-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  flex-shrink: 0;
+  color: #c9658b;
+  box-shadow: 0 2px 8px rgba(255, 218, 218, 0.6);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
+  z-index: 1;
+}
+
+.link-card:hover .link-card-icon {
+  transform: scale(1.18) rotate(-4deg);
+  background: #ffffff;
+  color: #a83d69;
+  box-shadow: 0 4px 12px rgba(255, 218, 218, 0.85);
+}
+
+.link-card-featured .link-card-icon {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.link-card-featured:hover .link-card-icon {
+  background: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .link-card-icon {
+  background: rgba(255, 255, 255, 0.1);
+  color: currentColor;
+}
+
+.link-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.link-card-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.link-card-badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.03em;
+  background: #b8326a;
+  color: #ffffff !important;
+  margin-top: 4px;
+  box-shadow: 0 2px 8px rgba(184, 50, 106, 0.35);
+  animation: badgePulse 3s ease-in-out infinite;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.links-list .link-card:nth-child(-n+3) .link-card-badge {
+  background: #b8326a;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(184, 50, 106, 0.4);
+}
+
+.link-card-arrow {
+  color: var(--color-text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.link-card:hover .link-card-arrow {
+  color: var(--color-text);
+  transform: translateX(4px);
+}
+
+/* Toolbar Footer */
+.public-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.toolbar-btn:hover {
+  color: var(--color-text);
+  background: var(--btn-hover);
+  transform: translateY(-1px);
+}
+
+.toolbar-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Footer Copyright */
+.page-footer {
+  margin-top: var(--space-2xl);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-brand-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  transition: color var(--transition-fast);
+}
+
+.footer-brand-link:hover {
+  color: var(--color-primary);
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+  gap: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
